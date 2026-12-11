@@ -1,6 +1,6 @@
 <?php
 
-use JohnIt\Bc\Runtime\Tests\Support\TestDatabase;
+use JohnIt\Bc\DevTools\Testing\TestDatabase;
 
 /**
  * Purpose: Load the package-local dependency tree before booting the isolated suite.
@@ -9,4 +9,4 @@ use JohnIt\Bc\Runtime\Tests\Support\TestDatabase;
 
 require __DIR__.'/../vendor/autoload.php';
 
-TestDatabase::assertSafeEnvironment();
+TestDatabase::assertSafeEnvironment('bc_ui_runtime_testing');

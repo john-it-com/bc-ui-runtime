@@ -71,7 +71,8 @@
         "phpstan/extension-installer": "^1.1",
         "phpstan/phpstan": "^2.1.40",
         "phpstan/phpstan-deprecation-rules": "^2.0",
-        "phpstan/phpstan-phpunit": "^2.0"
+        "phpstan/phpstan-phpunit": "^2.0",
+        "john-it-com/bc-dev-tools": "^1.0"
     },
     "conflict": {
         "symfony/clock": ">=8.0",
@@ -95,5 +96,12 @@
         "guzzlehttp/promises": ">=3.0",
         "guzzlehttp/psr7": ">=3.0",
         "guzzlehttp/uri-template": ">=2.0"
-    }
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://repo.packagist.com/john-it-com/",
+            "canonical": false
+        }
+    ]
 }

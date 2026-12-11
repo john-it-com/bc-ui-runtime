@@ -16,8 +16,8 @@ use Illuminate\Foundation\Application as LaravelApplication;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
+use JohnIt\Bc\DevTools\Testing\TestDatabase;
 use JohnIt\Bc\Runtime\PackageServiceProvider;
-use JohnIt\Bc\Runtime\Tests\Support\TestDatabase;
 use Orchestra\Testbench\TestCase as OrchestraTestCase;
 use Spatie\Permission\PermissionRegistrar;
 use Symfony\Component\Finder\Finder;
@@ -44,12 +44,18 @@ abstract class TestCase extends OrchestraTestCase
     /** Restore migration-seeded reference data after cleanup without enclosing tests in a transaction. */
     protected function truncateDatabaseTables(): void
     {
+        TestDatabase::assertWorkerConnection(
+            \Illuminate\Support\Facades\DB::connection('testbench'),
+            \Illuminate\Support\Facades\ParallelTesting::token(),
+            'bc_ui_runtime_testing',
+        );
+
         if (config('database.default') !== 'testbench') {
             throw new \RuntimeException('bc-ui-runtime cleanup requires the testbench connection.');
         }
 
-        TestDatabase::assertSafeConnection(config('database.connections.testbench'));
-        TestDatabase::assertSafeConnection(DB::connection('testbench')->getConfig());
+        TestDatabase::assertSafe(config('database.connections.testbench'), 'bc_ui_runtime_testing');
+        TestDatabase::assertSafe(DB::connection('testbench')->getConfig(), 'bc_ui_runtime_testing');
         if (class_exists(PermissionRegistrar::class)) {
             $this->app->make(PermissionRegistrar::class)->forgetCachedPermissions();
         }
@@ -161,9 +167,9 @@ abstract class TestCase extends OrchestraTestCase
         $app['config']->set('telescope.storage.database.connection', 'testbench');
         $app['config']->set('queue.batching.database', 'testbench');
         $app['config']->set('database.default', 'testbench');
-        TestDatabase::assertSafeEnvironment();
+        TestDatabase::assertSafeEnvironment('bc_ui_runtime_testing');
         $connection = require __DIR__.'/Support/database.php';
-        TestDatabase::assertSafeConnection($connection);
+        TestDatabase::assertSafe($connection, 'bc_ui_runtime_testing');
         $app['config']->set('database.connections.testbench', $connection);
         $app['config']->set('view.compiled', $app->storagePath('framework/views'));
         $app['config']->set('session.files', $app->storagePath('framework/sessions'));

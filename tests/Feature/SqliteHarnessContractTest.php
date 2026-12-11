@@ -7,7 +7,8 @@
 
 use Illuminate\Database\Schema\Grammars\MySqlGrammar;
 use Illuminate\Support\Facades\DB;
-use JohnIt\Bc\Runtime\Tests\Support\TestDatabase;
+use JohnIt\Bc\DevTools\Testing\ForeignKeyIntegrity;
+use JohnIt\Bc\DevTools\Testing\TestDatabase;
 
 /** Connection configuration must take effect before the migration and transaction wrappers run. */
 test('uses native mariadb with enforced foreign keys', function (): void {
@@ -19,8 +20,8 @@ test('uses native mariadb with enforced foreign keys', function (): void {
         ->and(DB::connection()->getSchemaGrammar()::class)->toBe(MySqlGrammar::class)
         ->and(DB::connection()->transactionLevel())->toBe(0);
 
-    TestDatabase::assertSafeConnection(DB::connection()->getConfig());
-    TestDatabase::assertForeignKeyIntegrity();
+    TestDatabase::assertSafe(DB::connection()->getConfig(), 'bc_ui_runtime_testing');
+    ForeignKeyIntegrity::assert('bc_ui_runtime_testing');
 });
 
 /** Test fixtures may own generic component or external-source tables, but never replace BC-owned tables. */

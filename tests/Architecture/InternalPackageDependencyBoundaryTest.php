@@ -7,7 +7,7 @@
  * Role: Keeps the module's published dependency graph aligned with the namespaces its autoloaded code actually uses.
  */
 
-use JohnIt\Bc\Runtime\Tests\Support\InternalPackageDependencyBoundary;
+use JohnIt\Bc\DevTools\Testing\InternalPackageDependencyBoundary;
 use PHPUnit\Framework\Assert;
 
 $boundary = InternalPackageDependencyBoundary::fromComposerJson(dirname(__DIR__, 2).'/composer.json');
