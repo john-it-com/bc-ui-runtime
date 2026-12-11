@@ -51,7 +51,7 @@ jobs:
       COLUMNS: 150
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       # Refresh image package indexes so setup-php can resolve GD system dependencies.
       - name: Refresh runner package metadata
         timeout-minutes: 5
@@ -90,7 +90,7 @@ jobs:
     runs-on: [self-hosted, linux, x64, debian-13, docker]
     container: node:24-bookworm
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Trust the checked-out workspace
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Install frontend dependencies
