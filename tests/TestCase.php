@@ -15,6 +15,7 @@ use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Application as LaravelApplication;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\ParallelTesting;
 use Illuminate\Support\ServiceProvider;
 use JohnIt\Bc\DevTools\Testing\TestDatabase;
 use JohnIt\Bc\Runtime\PackageServiceProvider;
@@ -45,8 +46,8 @@ abstract class TestCase extends OrchestraTestCase
     protected function truncateDatabaseTables(): void
     {
         TestDatabase::assertWorkerConnection(
-            \Illuminate\Support\Facades\DB::connection('testbench'),
-            \Illuminate\Support\Facades\ParallelTesting::token(),
+            DB::connection('testbench'),
+            ParallelTesting::token(),
             'bc_ui_runtime_testing',
         );
 
