@@ -60,7 +60,13 @@ for (const scenario of scenarios) {
 
         const manifest = JSON.parse(await readFile(path.join(publishedDirectory, '.vite/manifest.json'), 'utf8'));
         const entryUrl = pathToFileURL(path.join(publishedDirectory, manifest['entry.ts'].file));
-        const expectedPrefix = scenario.base || pathToFileURL(`${publishedDirectory}${path.sep}`).href;
+        /*
+         * Since Vite 8 the preload helper resolves every dependency URL against the importing module's URL, so an
+         * absolute base such as "/" arrives as a fully resolved URL; in a browser that is the same file as before.
+         */
+        const expectedPrefix = scenario.base
+            ? new URL(scenario.base, entryUrl).href
+            : pathToFileURL(`${publishedDirectory}${path.sep}`).href;
         const links: AssetLink[] = [];
         const loads: Promise<void>[] = [];
         const failures: string[] = [];
