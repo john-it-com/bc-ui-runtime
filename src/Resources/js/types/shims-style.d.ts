@@ -1,8 +1,6 @@
 /**
  * File: shims-style.d.ts
  * Purpose: Declare style module imports for TypeScript.
- * Role: Prevents type errors when importing CSS or Sass files.
+ * Role: Prevents type errors when importing CSS files.
  */
 declare module '*.css';
-declare module '*.scss';
-declare module '*.sass';
